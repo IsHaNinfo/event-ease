@@ -30,16 +30,15 @@ export function NavDocuments({
   selected,
   onSelect,
 }: {
-  items: {
-    name: string
-    url: string
-    icon: Icon
-  }[]
+  items: Array<{ name: string; url: string; icon: Icon }>
   selected: string
-  onSelect: (name: string) => void
-
+  onSelect: (name: string, url: string) => void
 }) {
   const { isMobile } = useSidebar()
+
+  const handleClick = (name: string, url: string) => {
+    onSelect(name, url)
+  }
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -54,7 +53,7 @@ export function NavDocuments({
                     ? "bg-primary text-white"
                     : "hover:bg-muted"
                 }`}
-                onClick={() => onSelect(item.name)}
+                onClick={() => handleClick(item.name, item.url)}
               >
                 <item.icon className="mr-2" />
                 {item.name}
@@ -75,7 +74,7 @@ export function NavDocuments({
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleClick(item.name, item.url)}>
                   <IconFolder />
                   <span>Open</span>
                 </DropdownMenuItem>
@@ -92,12 +91,6 @@ export function NavDocuments({
             </DropdownMenu>
           </SidebarMenuItem>
         ))}
-        <SidebarMenuItem>
-          <SidebarMenuButton className="text-sidebar-foreground/70">
-            <IconDots className="text-sidebar-foreground/70" />
-            <span>More</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroup>
   )

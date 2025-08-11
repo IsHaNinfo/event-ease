@@ -32,6 +32,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { useRouter } from "next/navigation"
 
 const data = {
   user: {
@@ -42,27 +43,27 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "dashboard",
       icon: IconDashboard,
     },
     {
       title: "Event Lifecycle",
-      url: "#",
+      url: "lifecycle",
       icon: IconListDetails,
     },
     {
       title: "Event Insights",
-      url: "#",
+      url: "insights",
       icon: IconChartBar,
     },
     {
       title: "My Events",
-      url: "#",
+      url: "my-events",
       icon: IconFolder,
     },
     {
       title: "Staff & Vendors",
-      url: "#",
+      url: "staff-vendors",
       icon: IconUsers,
     },
   ],
@@ -134,23 +135,38 @@ const data = {
   documents: [
     {
       name: "Event Assets",
-      url: "#",
+      url: "event-assets",
       icon: IconDatabase,
     },
     {
       name: "Event Reports",
-      url: "#",
+      url: "event-reports",
       icon: IconReport,
     },
     {
       name: "Word Assistant",
-      url: "#",
+      url: "word-assistant",
       icon: IconFileWord,
     },
   ],
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+
+     const router = useRouter()
+  const [selectedMain, setSelectedMain] = React.useState("Dashboard")
+  const [selectedDoc, setSelectedDoc] = React.useState("")
+
+  const handleMainNavigation = (title: string, url: string) => {
+    setSelectedMain(title)
+    router.push(url)
+  }
+
+  const handleDocNavigation = (name: string, url: string) => {
+    setSelectedDoc(name)
+    router.push(url)
+  }
+
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -169,8 +185,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
+         <NavMain 
+          items={data.navMain} 
+          selected={selectedMain}
+          onSelect={(title, url) => handleMainNavigation(title, url)}
+        />
+        <NavDocuments 
+          items={data.documents} 
+          selected={selectedDoc}
+          onSelect={(name, url) => handleDocNavigation(name, url)}
+        />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
